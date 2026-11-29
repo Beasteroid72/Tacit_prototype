@@ -53,10 +53,16 @@ source answered.
 
 ```bash
 pip install -r requirements.txt
-python desktop/run.py
+python run.py
 ```
 
-Windows users can instead double-click `dist/tacit_demo.exe` — no Python needed.
+`run.py` sits at the repository root — clone, install, run, and the app starts.
+
+| Platform | Shortcut |
+|---|---|
+| Windows | double-click **`run.bat`** — uses Python if installed, otherwise the bundled `dist/tacit_demo.exe` |
+| macOS / Linux | `./run.sh` |
+| Windows without Python | `dist/tacit_demo.exe` |
 
 Optional, for real LLM suggestions: install [Ollama](https://ollama.com/download) and run
 `ollama pull llama3.2:3b` once. The app starts the Ollama server itself if it isn't already
@@ -69,8 +75,11 @@ script to walk through.
 ## Layout
 
 ```
+run.py            ← start here: launches the app
+run.bat           Windows double-click launcher
+run.sh            macOS / Linux launcher
 desktop/          the PC app
-  run.py            ← start here (PyQt interface)
+  run.py            the app's own entry point (used by run.py and the build script)
   app_qt.py         the PyQt window
   memory.py         confidence, stages, the Correct/Ask/Leave decision
   engine.py         proposes corrections: Ollama → pyspellchecker → built-in table
