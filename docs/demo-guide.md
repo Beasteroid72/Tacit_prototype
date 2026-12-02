@@ -36,20 +36,19 @@ twice is never touched again. Autocorrect has no memory of your having rejected 
    Windows, tick *Add Python to PATH* in the installer. Check with `python --version`.
 2. **Dependencies** — `pip install -r requirements.txt`. Both are optional; without them
    the app falls back to its built-in typo table and says so in the engine label.
-3. **Run it** — `python desktop/run.py`.
+3. **Run it** — `python run.py` (or double-click `run.bat` on Windows).
 4. **Optional, for real LLM suggestions** — install
    [Ollama](https://ollama.com/download), then `ollama pull llama3.2:3b`. The app looks
-   for it at `http://localhost:11434` (`OLLAMA_URL` in `desktop/engine.py`) and starts
+   for it at `http://localhost:11434` (`OLLAMA_URL` in `app/engine.py`) and starts
    the server itself if it isn't running, so there is nothing to launch by hand.
 
-On Windows you can skip all of this and double-click `dist/tacit_demo.exe`. To rebuild
-that executable after changing the code: `powershell -File tools\build.ps1`.
+To build a standalone executable after changing the code: `powershell -File tools\build.ps1`.
 
 ## Troubleshooting
 
 | Symptom | Cause |
 |---|---|
-| `python: can't open file 'desktop/run.py'` | run it from the repository root, not from inside `desktop/` |
+| `python: can't open file 'run.py'` | run it from the repository root (the folder with `run.py` in it) |
 | `ModuleNotFoundError: requests` / `spellchecker` | `pip install -r requirements.txt` — not fatal, the built-in table still works |
 | Typing does nothing | you're still in **Observe**. Click *Load demo history*, or type a known typo like `teh` |
 | Suggestions are slow the first time | Ollama is loading the model. The UI stays responsive; the engine label shows which source answered |

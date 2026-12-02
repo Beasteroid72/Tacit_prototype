@@ -36,6 +36,12 @@ MONO_STACK = '"Menlo", "Consolas", "Courier New", monospace'
 HIGHLIGHT_MS = 2000      # how long an editor tint stays
 EDIT_IDLE_MS = 1500      # a pause this long judges a hand edit early
 
+# ---- rounded, animated editor highlights ----
+HIGHLIGHT_FADE = 0.16    # seconds: grow in, and fade out at the end
+HIGHLIGHT_RADIUS = 6     # px: slightly rounded corners
+SELECTION_RGB = (110, 123, 242)   # INDIGO, for the text selection
+SELECTION_ALPHA = 0.45
+
 QSS = f"""
 QWidget {{
     background: {BG};
@@ -70,8 +76,8 @@ QTextEdit#Editor {{
     border-radius: 10px;
     padding: 14px;
     font-size: 16px;
-    selection-background-color: {INDIGO};
-    selection-color: #FFFFFF;
+    selection-background-color: transparent;
+    selection-color: {TEXT};
 }}
 
 QPushButton {{

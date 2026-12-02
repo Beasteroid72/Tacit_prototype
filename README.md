@@ -60,9 +60,8 @@ python run.py
 
 | Platform | Shortcut |
 |---|---|
-| Windows | double-click **`run.bat`** — uses Python if installed, otherwise the bundled `dist/tacit_demo.exe` |
+| Windows | double-click **`run.bat`** |
 | macOS / Linux | `./run.sh` |
-| Windows without Python | `dist/tacit_demo.exe` |
 
 Optional, for real LLM suggestions: install [Ollama](https://ollama.com/download) and run
 `ollama pull llama3.2:3b` once. The app starts the Ollama server itself if it isn't already
@@ -75,21 +74,18 @@ script to walk through.
 ## Layout
 
 ```
-run.py            ← start here: launches the app
+run.py            <- start here: launches the app
 run.bat           Windows double-click launcher
 run.sh            macOS / Linux launcher
-desktop/          the PC app
-  run.py            the app's own entry point (used by run.py and the build script)
-  app_qt.py         the PyQt window
+app/              the application
+  ui.py             the PyQt window
   memory.py         confidence, stages, the Correct/Ask/Leave decision
-  engine.py         proposes corrections: Ollama → pyspellchecker → built-in table
+  engine.py         proposes corrections: Ollama -> pyspellchecker -> built-in table
   edits.py          decides whether a word you fixed by hand was a spelling fix
   theme.py          colours and stylesheet
-  run_tkinter.py    ← the original Tkinter version, kept for reference
-  app_tkinter.py
 docs/             demo script and setup notes
-tools/            build and GitHub helper scripts (PowerShell)
-dist/             the pre-built Windows .exe
+tools/            build script
+variants/         older branches, one folder each (see variants/README.md)
 ```
 
 The learning data lives in `tacit_memory.json` next to wherever you run the app from. It
@@ -97,10 +93,18 @@ isn't committed — it's different for every user.
 
 ## Branches
 
-| Branch | Contents |
-|---|---|
-| `main` | the desktop prototype |
-| `phone-demo` | a single-file browser demo of Tacit as a phone keyboard — open `index.html` |
+Everything now lives on `main`. The older branches were merged in and their
+content moved to `variants/`, one folder per branch:
+
+| Folder | Was branch | Contents |
+|---|---|---|
+| `variants/edit-learning/` | `edit-learning` | engine that learns from hand-typed corrections |
+| `variants/phone-demo/` | `phone-demo` | browser phone-keyboard demo — open `index.html` |
+| `variants/readme/` | `readme` | earlier long-form README |
+| `variants/ui-redesign-pyqt/` | `ui-redesign-pyqt` | first PyQt rewrite, before `app/ui.py` |
+
+The Tkinter version (`app_tkinter.py`, `run_tkinter.py`, and the old
+`dist/tacit_demo.exe` built from it) has been removed; the app is PyQt only.
 
 ## Status
 

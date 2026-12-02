@@ -1,21 +1,18 @@
 """Start the Tacit desktop app.
 
-Run this file from the repository root:
-
     python run.py
 
-It adds desktop/ to the import path and starts the PyQt interface.
+Everything else lives in app/ -- this file only points at it.
 """
 
 import os
 import sys
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(HERE, "desktop"))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 try:
-    from app_qt import main
-except ImportError as exc:  # PyQt6 or another dependency is missing
+    from app.ui import main
+except ImportError as exc:      # PyQt6 or another dependency is missing
     raise SystemExit(
         "Tacit could not start: " + str(exc) + "\n"
         "Install the dependencies first:\n"
